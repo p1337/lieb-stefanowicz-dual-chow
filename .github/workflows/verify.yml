@@ -1,0 +1,41 @@
+name: Verify root-order results
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install sympy==1.14.0
+      - run: bash scripts/check_exact.sh
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: 1337isnot1337/solved-conjectures
+          ref: 1ad4084f86fa47c13b640b932d8d994be8d0974b
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: lean
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: upstream/lean
+          auto-config: false
+          use-mathlib-cache: false
+          build: false
+          test: false
+          lint: false
+          check-lean-environment: false
+      - run: bash scripts/check_lean.sh upstream/lean

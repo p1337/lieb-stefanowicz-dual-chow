@@ -1,0 +1,93 @@
+\section{Exact verification of coefficients and thresholds}\label{app:verification}
+
+\subsection{A second calculation from the lower intervals}
+
+Let $E_k(x)=\sum_{i=0}^k x^i$. For a lattice of rank $d>0$ with top $T$, write $F_G$ for the dual right augmented Chow polynomial of the lower interval $[\hat 0,G]$, and set $F_{\hat 0}=1$. Propositions 4.6 and 4.7 of \cite{cfh}, in lower-interval form, give
+\begin{align}
+ H_T(x)&=\sum_{G<T}(-1)^{d-j+1} E_{d-j-1}(x)F_G(x),\label{eq:app-inc-H}\\
+ F_T(x)&=\sum_{G<T}(-1)^{d-j+1} E_{d-j}(x)F_G(x),\qquad j=\operatorname{rk}G .
+ \label{eq:app-inc-F}
+\end{align}
+These formulas include the bottom flat. The following implementation uses no flag-$h$ or gamma data as input. For a lower interval built from a $D$-dimensional space and $t$ labels, truncated to rank $d\le D+t$, the number of rank-$j$ flats of type $(i,j-i)$ for $0\le j<d$ is
+\[
+  \genfrac{[}{]}{0pt}{}{D}{i}_q \binom{t}{j-i}.
+\]
+Here an ordinary binomial coefficient with lower index outside $[0,t]$ vanishes for nonnegative integer $t$. For symbolic $t$ use its falling-factorial polynomial. Each such flat has the full product lower interval of that type, so induction on $d$ determines all its augmented polynomials. At the top use $(D,t,d)=(8,m,5)$. Make exactly three adjustments in the rank-four layer: subtract $b$ of type $(4,0)$, subtract $b\genfrac{[}{]}{0pt}{}{4}{3}_q$ of type $(3,1)$, and add $b$ of type $(4,1)$ truncated to rank four. This is the geometric input shared with the flag computation. The verification below compares two distinct evaluations of the polynomials for that lattice.
+
+To make the single-block calculation reproducible, write $T_{i,t;d}$ for this lower augmented polynomial. A rank-four flat has coefficient $E_0=1$ in \eqref{eq:app-inc-H} and $E_1=1+x$ in \eqref{eq:app-inc-F}. Hence one additional block changes $(H,F)$ by $(L_q,(1+x)L_q)$ with
+\begin{equation}
+ L_q=T_{4,1;4}-T_{4,0;4}-\genfrac{[}{]}{0pt}{}{4}{3}_q T_{3,1;4}.
+ \label{eq:app-response}
+\end{equation}
+As a short check on the actual substitution, set $G=1+q+q^2+q^3$. The three rows below give the constant and linear coefficients of the terms on the right before multiplication by $G=\genfrac{[}{]}{0pt}{}{4}{3}_q$.
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Lower type & $[x^0]T$ & $[x]T$\\\midrule
+$(4,1;4)$ & $q^3G$ & $q(4q^5+9q^4+12q^3+13q^2+7q+4)$\\
+$(4,0;4)$ & $q^6$ & $q^2(4q^4+3q^3+4q^2+3q+1)$\\
+$(3,1;4)$ & $q^3$ & $q(7q^2+4q+4)$\\\bottomrule
+\end{tabular}
+\end{center}
+The respective quadratic coefficients are
+\[
+\begin{split}
+ &(q^2+q+1)(6q^4+10q^3+7q^2+9q+1),\\
+ &q(6q^5+6q^4+9q^3+7q^2+4q+1),\qquad
+ 12q^3+10q^2+10q+1 .
+\end{split}
+\]
+The two remaining coefficients are obtained by reciprocity of these degree-four polynomials. Substituting in \eqref{eq:app-response} gives the five coefficients of $L_q$ in the text, including their signs. The contribution is independent of the other selected blocks because the replaced rank-four flats are disjoint as entries in the list of flats.
+
+\subsection{Polynomial identities and the closed-band certificate}
+
+For $b=mq^{12}$, \eqref{eq:app-inc-H}--\eqref{eq:app-inc-F} produce $p(x)=\sum_i p_ix^i$ in $\mathbb Q[q,m][x]$, with $d=4$ or $5$. Extract
+\[
+ g_0=p_0,\qquad g_1=p_1-dg_0,\qquad
+ g_2=p_2-\binom d2 g_0-(d-2)g_1 .
+\]
+Re-expansion of $\sum_{j=0}^2 g_jx^j(1+x)^{d-2j}$ checks all coefficients up to $x^d$. Independently, the flag procedure evaluates all 16 subsets of $\{1,2,3,4\}$ using the Gaussian recursion, subset inversion and the two stable-set sums in the text. The program \texttt{positions.py} compares all six output polynomials as sparse rational coefficient maps under $q=r^2$, $m=sr^7$. This comparison is an identity check: the pair $(2i+7j,j)$ uniquely recovers $(i,j)$, so different monomials $q^im^j$ cannot coincide under the substitution. There is no interpolation in field size or marker count.
+
+Put $\ell=21/20$, $h=11/10$. If $P(r,s)=\sum p_{ij}r^is^j$ and $e=\deg_s P$, form the rational polynomial
+\[
+ T_P(u,v)=\sum_{i,j}p_{ij}(26+u)^i(\ell+hv)^j(1+v)^{e-j}.
+\]
+It equals $(1+v)^eP(26+u,(\ell+hv)/(1+v))$. The support sizes below count strictly positive coefficients; all omitted coefficients vanish.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}\toprule
+$P$ & $A$ & $B$ & $C$ & $U$ & $V$ & $D_H$ & $D_F$ & $J$\\\midrule
+$\deg_r P$ &44&42&40&36&34&84&84&112\\
+$\deg_s P$ &4&4&4&3&3&8&8&10\\
+$|\operatorname{supp} T_P|$ &225&215&205&148&140&765&765&1243\\\bottomrule
+\end{tabular}
+\end{center}
+The check also tests $[u^0v^0]T_P>0$ and $[u^0v^e]T_P>0$. The former gives strict positivity for $u,v\ge0$. At the missing endpoint $s=h$ use $P(26+u,h)=[v^e]T_P(u,v)$ and the latter test. Thus $q\ge 26^2$ and $\ell\le m/q^{7/2}\le h$ certify all eight strict signs, uniformly. Feasible integers exist since $(h-\ell)q^{7/2}>1$ and $h\le\sqrt q$ in this range.
+
+\subsection{Finite fields below the band and integer transition values}
+
+Generate the prime powers below $676$ by trial division for primes $p<676$, then enumerate $p,p^2,\ldots<676$ and discard duplicates. For each fixed $q$, specialize each rational coefficient polynomial in $m$, clear its denominators by a positive integer, and evaluate the resulting integer polynomial by Horner's rule.
+For each of the 134 prime powers $17\le q<676$ select a full-block witness $0\le m\le q^4$ and check positivity of all eight quantities in the preceding table at that integer. For example, $(q,m)=(17,61774),(25,152427),(32,321100)$. The witness finder bisects using the signs of the two discriminants; the subsequent eight direct sign evaluations prove existence without any monotonicity assumption.
+
+For $q=2,3,4,5,7,8,9,11,13,16$, loop over \emph{every} $m=0,\ldots,q^4$, for $\sum_q(q^4+1)=122784$ rows. At $b=0$ and $b=mq^{12}$ the checks give $A,B,C,U,V>0$, $J<0$. By \eqref{eq:app-response}, $U,V$ are constant as functions of $b$, and $A,B,C,J$ are affine. Endpoint signs consequently hold on the entire admissible interval. The sign lemma then gives strict interlacing for every such selection, including $m=0$, where the two endpoints coincide.
+
+The next table serves a different purpose. For selected full-block fields it certifies the \emph{first} integer $m$ at which the new sign holds, counting upward from $m=0$.
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+$q$ & first $J>0$ & first $D_F<0$ & first $D_H<0$\\\midrule
+17 & 59644 & 61775 & 61777\\
+25 & 136166 & 152428 & 152429\\
+32 & 283217 & 321101 & 321103\\
+49 & 1095619 & 1252555 & 1252557\\
+64 & 2636038 & 3017480 & 3017483\\
+256 & 292279832 & 332496075 & 332496079\\
+729 & 10937872668 & 12368316694 & 12368316701\\
+1024 & 35641072764 & 40238403863 & 40238403871\\\bottomrule
+\end{tabular}
+\end{center}
+Here uniqueness of the transition is checked for each entry. Let $P(m)=\sum_{j=0}^d a_jm^j$ denote the relevant specialized polynomial and $K=q^4$. In $(1+t)^dP(Kt/(1+t))$ the coefficient of $t^k$ is
+\[
+  \sum_{j=0}^k a_j K^j\binom{d-j}{k-j}.
+\]
+After deletion of zeros the coefficient sequence has exactly one sign change. The endpoint values $P(0),P(K)$ have opposite signs. Descartes' rule and the bijection $m=Kt/(1+t)$ from $t>0$ onto $(0,K)$ give a unique real zero in that interval. Exact integer bisection certifies $P(m-1)P(m)<0$ at the displayed integer. For example, at $q=17$ the jointly real, noninterlacing regime starts at $59644$ and ends at $61774$ inclusive. The subsequent two integers have $D_F<0<D_H$. The $q=17$ discriminant thresholds were already reported in the independent replication scan cited in the text.
+
+\paragraph{Reproduction.}
+Use Python with SymPy and run the scripts with assertions enabled. The direct recursion is in \texttt{incidence\_check.py}. The flag computation and closed-band certificate are in \texttt{verify\_phase.py}. The exact six-polynomial comparison is in \texttt{positions.py}. For the finite middle range, \texttt{verify\_field\_threshold.py} prints one checked witness per field. The boundary script \texttt{boundaries.py} uses the incidence polynomials to generate the transition table, with the directory containing \texttt{incidence\_check.py} on the Python import path. Rounded square roots in the optional position displays play no role in the sign certificates.

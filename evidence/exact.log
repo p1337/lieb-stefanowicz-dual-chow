@@ -1,0 +1,514 @@
+Python 3.12.14
+SymPy 1.14.0
+Running verify.py
+{
+  "rows": [
+    {
+      "label": "Davis",
+      "markers": 83521,
+      "blocks": 48661191875666868481,
+      "gamma": [
+        [
+          1367432169863264385040621589,
+          677031173160167651396287043,
+          85823997163784007690567699
+        ],
+        [
+          1367432169863264385040621589,
+          677047053626088109460305403,
+          85827739133054463066849240
+        ]
+      ],
+      "discriminants": [
+        -11062769241414341239970603495681493737981374532130995,
+        -11061733404916469626152098526056073213151599377977031
+      ],
+      "polynomials": [
+        [
+          1367432169863264385040621589,
+          6146759852613225191558773399,
+          9644479362663705620726871319,
+          6146759852613225191558773399,
+          1367432169863264385040621589
+        ],
+        [
+          1367432169863264385040621589,
+          7514207902942410034663413348,
+          15791290598643962641853981339,
+          15791290598643962641853981339,
+          7514207902942410034663413348,
+          1367432169863264385040621589
+        ]
+      ],
+      "simple_real_roots": [
+        0,
+        1
+      ]
+    },
+    {
+      "label": "M0",
+      "markers": 72617,
+      "blocks": 42184423653169000000,
+      "gamma": [
+        [
+          1351234924276835541818544948,
+          599440018499641373798160427,
+          66473750148515329605682813
+        ],
+        [
+          1351234924276835541818544948,
+          599455783446473090957548027,
+          66477246790450398019739862
+        ]
+      ],
+      "discriminants": [
+        41724785544805449291172790347633035979282542507433,
+        41726175317833344862937455675678514354642754324025
+      ],
+      "polynomials": [
+        [
+          1351234924276835541818544948,
+          6004379715606983541072340219,
+          9372763332808811328113273355,
+          6004379715606983541072340219,
+          1351234924276835541818544948
+        ],
+        [
+          1351234924276835541818544948,
+          7355630404830650800050272767,
+          15377193839898225089077833423,
+          15377193839898225089077833423,
+          7355630404830650800050272767,
+          1351234924276835541818544948
+        ]
+      ],
+      "simple_real_roots": [
+        4,
+        5
+      ]
+    },
+    {
+      "label": "M1",
+      "markers": 72616,
+      "blocks": 42184423653169000000,
+      "gamma": [
+        [
+          1351219159340595640794404573,
+          599385730441438373847871065,
+          66470204218360340529422429
+        ],
+        [
+          1351219159340595640794404573,
+          599401495377678274872011440,
+          66473700837806080900732935
+        ]
+      ],
+      "discriminants": [
+        -3705669841922601219394831842440081721237043,
+        3722547226840344239041598214698661028026580
+      ],
+      "polynomials": [
+        [
+          1351219159340595640794404573,
+          6004262367803820937025489357,
+          9372556621144810932991591997,
+          6004262367803820937025489357,
+          1351219159340595640794404573
+        ],
+        [
+          1351219159340595640794404573,
+          7355497292080656478844034305,
+          15376869780376797313460812985,
+          15376869780376797313460812985,
+          7355497292080656478844034305,
+          1351219159340595640794404573
+        ]
+      ],
+      "simple_real_roots": [
+        0,
+        5
+      ]
+    },
+    {
+      "label": "M2",
+      "markers": 72615,
+      "blocks": 42183847089113000000,
+      "gamma": [
+        [
+          1351217311269632175333453969,
+          599377637799593341820241918,
+          66468500225943385259776089
+        ],
+        [
+          1351217311269632175333453969,
+          599393402725241427145192522,
+          66471996822899799332569871
+        ]
+      ],
+      "discriminants": [
+        56523866097549371245832707059604848330929760,
+        -56505339613086963664495006624694941374351512
+      ],
+      "polynomials": [
+        [
+          1351217311269632175333453969,
+          6004246882878122043154057794,
+          9372527643442923120900983739,
+          6004246882878122043154057794,
+          1351217311269632175333453969
+        ],
+        [
+          1351217311269632175333453969,
+          7355479959073402303812462367,
+          15376825317694945834102687127,
+          15376825317694945834102687127,
+          7355479959073402303812462367,
+          1351217311269632175333453969
+        ]
+      ],
+      "simple_real_roots": [
+        4,
+        1
+      ]
+    },
+    {
+      "label": "M3",
+      "markers": 72614,
+      "blocks": 42183847089113000000,
+      "gamma": [
+        [
+          1351201546354575905271635683,
+          599323349894898537334640996,
+          66464954342072741936456523
+        ],
+        [
+          1351201546354575905271635683,
+          599339114809954807396459282,
+          66468450916539831454963396
+        ]
+      ],
+      "discriminants": [
+        -41718612336913792669308827920255516651400695768820,
+        -41720107707203606949557625322660341671872965882348
+      ],
+      "polynomials": [
+        [
+          1351201546354575905271635683,
+          6004129535313202158421183728,
+          9372320932259325248235552613,
+          6004129535313202158421183728,
+          1351201546354575905271635683
+        ],
+        [
+          1351201546354575905271635683,
+          7355346846582834333754637697,
+          15376501258892163306360698072,
+          15376501258892163306360698072,
+          7355346846582834333754637697,
+          1351201546354575905271635683
+        ]
+      ],
+      "simple_real_roots": [
+        0,
+        1
+      ]
+    }
+  ],
+  "davis_all_prime_powers": [
+    {
+      "degree": 43,
+      "positive_Newton_coefficients": 44,
+      "constant": 11062769241414341239970603495681493737981374532130995
+    },
+    {
+      "degree": 43,
+      "positive_Newton_coefficients": 44,
+      "constant": 11061733404916469626152098526056073213151599377977031
+    }
+  ]
+}
+Running verify_phase.py
+A: r-degree 44; leading 1; positive transformed coefficients 225
+B: r-degree 42; leading 3; positive transformed coefficients 215
+C: r-degree 40; leading s**2 + 1; positive transformed coefficients 205
+U: r-degree 36; leading 1; positive transformed coefficients 148
+V: r-degree 34; leading 2; positive transformed coefficients 140
+delta_H: r-degree 84; leading -4*s**2 + 5; positive transformed coefficients 765
+delta_F: r-degree 84; leading -4*s**2 + 5; positive transformed coefficients 765
+N: r-degree 112; leading s**2 - 1; positive transformed coefficients 1243
+Subleading terms: [r^111]N=-2s; [r^83]delta_H=[r^83]delta_F=12s.
+Difference: delta_F - delta_H has r-degree 78 and leading coefficient -2.
+Certified closed band: r >= 26 and 21/20 <= s <= 11/10.
+Running verify_field_threshold.py
+Exhausted 122784 marker rows below q=17.
+Endpoint N<0 at b=0 and b=m*q^12 implies strict interlacing at every intermediate block count.
+Exact witnesses (q,m) for all 134 prime powers from 17 through 675:
+17 61774
+19 73634
+23 120151
+25 152427
+27 191251
+29 237232
+31 291041
+32 321100
+37 506647
+41 703201
+43 819737
+47 1093543
+49 1252554
+53 1619277
+59 2305055
+61 2573663
+64 3017479
+67 3513420
+71 4261788
+73 4675682
+79 6089182
+81 6621306
+83 7185783
+89 9084846
+97 12140760
+101 13914995
+103 14868021
+107 16912223
+109 18005965
+113 20343234
+121 25654017
+125 28649128
+127 30236422
+128 31053113
+131 33597474
+137 39126485
+139 41105215
+149 52082657
+151 54505321
+157 62254879
+163 70759139
+167 76868744
+169 80060323
+173 86725035
+179 97450263
+181 101226050
+191 121684921
+193 126104438
+197 135284804
+199 140049088
+211 171181728
+223 206956508
+227 219980192
+229 226706282
+233 240596207
+239 262553449
+241 270179341
+243 277961793
+251 310695389
+256 332496074
+257 336983501
+263 364819651
+269 394257038
+271 404434610
+277 436090744
+281 458151238
+283 469474510
+289 504641031
+293 529103275
+307 621396778
+311 649743321
+313 664256740
+317 693974627
+331 805471127
+337 856950594
+343 910733628
+347 947898609
+349 966880749
+353 1005655660
+359 1065878795
+361 1086511872
+367 1150119455
+373 1216338272
+379 1285231361
+383 1332677145
+389 1406168767
+397 1508593966
+401 1561751107
+409 1672051325
+419 1817601793
+421 1847759851
+431 2003926489
+433 2036252580
+439 2135461621
+443 2203485243
+449 2308397898
+457 2453759694
+461 2528834736
+463 2566979848
+467 2644498250
+479 2887067114
+487 3057334954
+491 3145099068
+499 3325994564
+503 3419168950
+509 3562399628
+512 3635595921
+521 3861619196
+523 3913174903
+529 4070787010
+541 4399513387
+547 4570778377
+557 4866707423
+563 5050681979
+569 5239563473
+571 5303627777
+577 5499172404
+587 5836426089
+593 6045713823
+599 6260299715
+601 6333019429
+607 6554793142
+613 6782050933
+617 6936642488
+619 7014873126
+625 7253340429
+631 7497533932
+641 7917469438
+643 8003425793
+647 8177332128
+653 8443221583
+659 8715220649
+661 8807259069
+673 9374112897
+For the remaining prime powers q >= 676, use the band certified by verify_phase.py.
+Running check_q17.py
+q=17: checked all 83,522 label counts; first J>0: 59644, DF<0: 61775, DH<0: 61777.
+Running incidence_check.py
+A: u^44, leading = 1; next = 0
+B: u^42, leading = 3; next = 2*c
+C: u^40, leading = c**2 + 1; next = 0
+U: u^36, leading = 1; next = 0
+V: u^34, leading = 2; next = 2*c
+DH: u^84, leading = -4*c**2 + 5; next = 12*c
+DF: u^84, leading = -4*c**2 + 5; next = 12*c
+J: u^112, leading = c**2 - 1; next = -2*c
+delta_difference: u^78, leading = -2; next = -4*c
+All weighted leading coefficients verified from the incidence recursions.
+Running positions.py
+Exact coefficientwise agreement between flags and incidence for both polynomials at every q,m in the full-fibre family.
+c=17/16. Limiting scaled roots: -1.359406221 -1.073319490 1.073319490 1.359406221
+q= 1024  m= 36507222016  H: -1.452414104 -1.044411506 1.011401525 1.389354179
+scaled_F_minus_H: 0.019295951 -0.528648804 0.495759639 -0.017656768
+q= 65536  m= 76561193665298432  H: -1.371087490 -1.069257445 1.064809960 1.363783325
+scaled_F_minus_H: 0.069601955 -0.559638325 0.554992473 -0.068862353
+q= 16777216  m= 20551738933448695970004992  H: -1.360138324 -1.073060436 1.072779392 1.359686819
+scaled_F_minus_H: 0.079624703 -0.567056338 0.566759342 -0.079571848
+predicted limiting scaled gaps: 0.080336990 -0.567594840 0.567594840 -0.080336990
+Running check_m0.py
+M0 (original deletion chain): m=72617, b=42184423653169000000
+  Delta_H=41724785544805449291172790347633035979282542507433
+  Delta_F=41726175317833344862937455675678514354642754324025
+  J=-1918556725984110871145282307956363659910367693648862176771966326652
+  Strict interlacing.
+M (comparison witness): m=72616, b=42184423653117790794
+  Delta_H=59563534787530353130850434851913837
+  Delta_F=7428329206330842174672449954632558086723324
+  J=2688847944813299127327682708233918114554566126938718127701707
+  Even weak interlacing fails.
+Running check_interlacing.py
+x=           -2: sign(H)=+1, sign(F)=-1
+x=     -303/190: sign(H)=+1, sign(F)=+1
+x=    -1271/797: sign(H)=+1, sign(F)=-1
+x= -61531/38584: sign(H)=-1, sign(F)=-1
+x=         -3/2: sign(H)=+1, sign(F)=-1
+Open left intervals: [('-2', '-303/190'), ('-303/190', '-1271/797'), ('-1271/797', '-61531/38584'), ('-61531/38584', '-3/2')]
+Open right intervals: [('-2/3', '-38584/61531'), ('-38584/61531', '-797/1271'), ('-797/1271', '-190/303'), ('-190/303', '-1/2')]
+Increasing root order: F F H H F(-1) H H F F
+H: V(-infinity)=4, V(-1271/797)=4, roots below -1271/797: 0
+F: V(-infinity)=5, V(-1271/797)=3, roots below -1271/797: 2
+All-block example: m=60000, b=34957334233785660000
+Increasing root order: H F F H F(-1) H F F H
+Below -2591/1655: one H root and no F roots.
+Running check_transition.py
+Fixed-marker strict interlacing: b <= 42184423652309732796 in the feasible range.
+Fixed-marker weak and strict interlacing fail from b = 42184423652309732797.
+Truncation gamma coefficients: U=15764936239901024140375, V=3496619445740371310506.
+J at b=42184423653117790794: 2688847944813299127327682708233918114554566126938718127701707.
+Mean discriminant: -233676556116355887443029559429822521827866303/4.
+Real-root counts for (1+x) H, F, and their arithmetic mean: 5, 5, 1.
+d(s) has a root in (0, 1/10^9) and in (0.970, 0.971).
+Running check_equal_lines.py
+n=31, k=3, lines=155, plane sizes={7: 140, 15: 1}
+A=896, B=1544, E=280, D=154, BE-AD=294336
+The dual cubic strictly interlaces the augmented quartic.
+Running audit_block_and_roots.py
+Python 3.12.14 SymPy 1.14.0
+Single-block identities H(b+1)-H(b)=L and F(b+1)-F(b)=(1+x)L: exact in Z[q,x].
+L coefficients in ascending x: [-q**6, -q**2*(7*q**4 + 5*q**3 + 7*q**2 + 5*q + 2), -2*q*(6*q**5 + 6*q**4 + 9*q**3 + 7*q**2 + 4*q + 1), -q**2*(7*q**4 + 5*q**3 + 7*q**2 + 5*q + 2), -q**6]
+Davis baseline (q,m,b) = (17, 83521, 48661191875666868481)
+  gamma H,F = (1367432169863264385040621589, 677031173160167651396287043, 85823997163784007690567699) (1367432169863264385040621589, 677047053626088109460305403, 85827739133054463066849240)
+  gamma discriminants H,F = (-11062769241414341239970603495681493737981374532130995, -11061733404916469626152098526056073213151599377977031)
+Original deletion-chain M0: q=17, m=72617, b=42184423653169000000
+  F (-244163/152726, -150727/94281)
+  H (-384413/240455, -333402/208547)
+  F (-410004/257731, -135293/85046)
+  H (-302679/190267, -382253/240288)
+  F (-1, -1)
+  H (-50021/79574, -90225/143531)
+  F (-85046/135293, -87639/139418)
+  H (-144731/231380, -31908/51011)
+  F (-94281/150727, -58445/93436)
+  increasing root order = FHFHFHFHF
+Comparison reported by Fable: q=17, m=72616, b=42184423653117790794
+  F (-270967/169913, -133998/84025)
+  F (-132883/83326, -215897/135381)
+  H (-258043/161810, -159787/100197)
+  H (-61531/38584, -640116/401395)
+  F (-1, -1)
+  H (-401395/640116, -38584/61531)
+  H (-100197/159787, -61613/98256)
+  F (-52055/83014, -83326/132883)
+  F (-84025/133998, -85888/136969)
+  increasing root order = FFHHFHHFF
+All exact checks passed.
+Running audit_missing_block_scaling.py
+SymPy 1.14.0
+A: r-degree 44, leading coefficient 1
+B: r-degree 42, leading coefficient 3*t + 3
+C: r-degree 40, leading coefficient s**2 + 2*t + 1
+U: r-degree 36, leading coefficient 1
+V: r-degree 34, leading coefficient 2
+D_H: r-degree 84, leading coefficient -4*s**2 + 9*t**2 + 10*t + 5
+D_F: r-degree 84, leading coefficient -4*s**2 + 9*t**2 + 10*t + 5
+J: r-degree 112, leading coefficient s**2 - 4*t - 1
+D_F-D_H: r-degree 78, leading coefficient 6*t - 2
+4*(c_D^2-c_J^2) = (1-3*t)^2 identically.
+q=65536, k=0, m=76561193665298432: root order HFFHFHFFH.
+q=65536, k=1766847064778384329583297500742918515827483896875618958121606201292619776, m=168134386088498517: root order FHHFFFHHF.
+q=65536, t=0: at each m=80991590380130812..80991590380130868, discriminant signs are (1, -1); 57 integer witnesses.
+q=65536, t=1: at each m=177365778786497830..177365778786497880, discriminant signs are (-1, 1); 51 integer witnesses.
+q=65536: eight decreasing nested stages feasible, roots counts verified.
+All two-parameter checks passed.
+Running crossing.py
+q=17; K_H,K_F are the first strictly positive-discriminant integer omissions
+m=61777, crossing=8326504989036632532842197007111191964419005895/14062581836788391244089591101, feasible=True, K_H=15144010270522, K_F=36710363004255, first loss as omissions decrease: F
+m=72615, crossing=33737276669338084101102584538164184078256686704/273578808855207943457395716103, feasible=True, K_H=123266666544971298, K_F=123266668106939092, first loss as omissions decrease: F
+m=72616, crossing=269790956610783991903108627839167872460206543321/2188629996761299241131890296844, feasible=True, K_H=123272725558533982, K_F=123272725455883896, first loss as omissions decrease: H
+m=83521, crossing=-3576155832261642347195256853954254291913/7538229068099730980833, feasible=False, K_H=132426388841429066, K_F=132410680746701853, first loss as omissions decrease: H
+q=2,m=1: crossing=280137193/2519512, both discriminants positive at all 4097 choices.
+M1: m=72616, retained=42184423653169000000, omitted=123272725507324776, real roots (H,F)=(0, 5).
+M2: m=72615, retained=42183847089113000000, omitted=123266667326095015, real roots (H,F)=(4, 1).
+Running crossing_symbolic.py
+SymPy 1.14.0. S(q,m): degrees (24,3).
+After the nonnegative-orthant substitution: 100 positive coefficients, minimum 6.
+Endpoint row at x=0: [478413824, 1520567296, 1605794816, 563641344]
+At q=r^2, m=s*r^7: S/r^48 = 6 + O(r^-2); G(0)/r^78 = -2 - 4*s/r + O(r^-2).
+Thus omega_cross/q^15 = 1/3 + 2*s/(3*sqrt(q)) + O(1/q), uniformly for bounded s.
+Running verify_paving_alternative.py
+rank 4: per-hyperplane polynomial and augmented correction derived from Boolean flags.
+  W_4 agrees term-by-term: 9 shifted monomials, minimum coefficient 2, constant 38.
+  Denominator c2 is positive for N >= 4; W_4 is strictly positive for k >= 3, N >= k+1.
+  Weighted sum across all hyperplanes is strictly negative at z_star.
+  Consequence: all roots are simple and negative and interlace strictly.
+rank 5: per-hyperplane polynomial and augmented correction derived from Boolean flags.
+  W_5 agrees term-by-term: 33 shifted monomials, minimum coefficient 15, constant 50076.
+  Denominator c2 is positive for N >= 5; W_5 is strictly positive for k >= 4, N >= k+1.
+  Weighted sum across all hyperplanes is strictly negative at z_star.
+  Consequence: all roots are simple and negative and interlace strictly.

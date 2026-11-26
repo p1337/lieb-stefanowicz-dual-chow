@@ -1,0 +1,10 @@
+rank 4: per-hyperplane polynomial and augmented correction derived from Boolean flags.
+  W_4 agrees term-by-term: 9 shifted monomials, minimum coefficient 2, constant 38.
+  Denominator c2 is positive for N >= 4; W_4 is strictly positive for k >= 3, N >= k+1.
+  Weighted sum across all hyperplanes is strictly negative at z_star.
+  Consequence: all roots are simple and negative and interlace strictly.
+rank 5: per-hyperplane polynomial and augmented correction derived from Boolean flags.
+  W_5 agrees term-by-term: 33 shifted monomials, minimum coefficient 15, constant 50076.
+  Denominator c2 is positive for N >= 5; W_5 is strictly positive for k >= 4, N >= k+1.
+  Weighted sum across all hyperplanes is strictly negative at z_star.
+  Consequence: all roots are simple and negative and interlace strictly.

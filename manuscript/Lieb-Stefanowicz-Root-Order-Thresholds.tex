@@ -1,0 +1,204 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor}
+\usepackage[margin=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={Robert Stefanowicz},pdftitle={Lieb–Stefanowicz root-order thresholds for dual Chow polynomials in Davis's rank-five matroid family}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\D}{\Delta}
+\title{\bfseries Lieb--Stefanowicz root-order thresholds for dual Chow polynomials in Davis's rank-five matroid family}
+\author{Robert Stefanowicz}
+\date{26 November 2026 \quad$\cdot$\quad Research preprint, version 2.1}
+\begin{document}
+\maketitle
+\begin{center}\small\emph{Dedicated to Johannes Lieb.}\end{center}
+\begin{abstract}
+Cinna Davis used a projective matroid construction of Bérczi, Coron, Eur and Li to disprove real-rootedness for both dual Chow polynomials in rank five. We determine when the roots cease to alternate in a subfamily of that construction. For a prime power $q$, retain $m$ auxiliary labels and every block on those labels. For fixed limiting ratio $m/q^{7/2}\to c>0$, the open regimes are separated by $c=1$ for interlacing and $c=\sqrt5/2$ for real-rootedness. In the intermediate open interval both polynomials have only simple negative roots, and even weak interlacing fails. We prove a finite version for every prime power $q\ge676$ throughout a fixed closed subinterval. In the larger selected-block family, examples with both polynomials real-rooted but not interlacing exist precisely for $q\ge17$. After centering at $-1$ and rescaling by $\sqrt q$, the four paired roots approach the zeros of $y^4-3y^2+1+c^2$. If $k$ available blocks are omitted with $k/q^{15}\to t$, the squared limiting thresholds become $1+4t$ and $(5+10t+9t^2)/4$. They meet at $t=1/3$, and the order in which the two polynomials lose real-rootedness reverses across this value.
+\end{abstract}
+
+\section{The question and the result}
+For a finite simple matroid $M$, write $H^*_M$ and $F^*_M$ for the dual Chow and dual right augmented Chow polynomials of its lattice of flats in the sense of Caiolo, Ferroni and Hoster \cite{cfh}. Conjecture 7.3 concerns $H^*_M$. The conjectural assertion immediately following it concerns $F^*_M$ and asks that the roots of $H^*_M$ interlace those of $F^*_M$. If $H^*_M$ has four roots $h_1\le\cdots\le h_4$ and $F^*_M$ has five roots $f_1\le\cdots\le f_5$, the requested weak ordering is
+\[
+f_1\le h_1\le f_2\le h_2\le f_3\le h_3\le f_4\le h_4\le f_5 .
+\]
+
+\subsection*{Prior work and the question studied here}
+Bérczi, Coron, Eur and Li introduced hyperplane coalescence and used a projective construction with linearized polynomials to produce counterexamples for ordinary Chow and chain polynomials \cite[Prop.~3.11 and \S4.2]{bcel}. Cinna Davis (GitHub \texttt{1337isnot1337}) adapted that geometry to a simple rank-five matroid and evaluated the \emph{dual} invariants with the flag formula of Caiolo, Ferroni and Hoster \cite[Thm.~4.9]{cfh}. In Davis's example, at every prime power $q\ge17$, the dual Chow quartic has no real zero and the augmented quintic has just one, the simple zero $-1$. Davis's written proof, exact verifier, and subsequent Lean formalization are separate public artifacts \cite{davis,davislean}. The project credits Davis and acknowledges the use of GPT-6.2 Astra \cite{davis}. Its argument supplies the geometry and enumeration of flats used here.
+
+Keith Adler extended the rank analysis: $H^*$ is real-rooted on every finite matroid of a given positive rank precisely at ranks at most four. His supplement also establishes real-rootedness of $F^*$ through rank three \cite{adler}. In a separate computation, \texttt{anon5376} retained $m$ of Davis's auxiliary labels with every block on them and determined the first losses of real-rootedness at $q=17$ \cite{replication}. Thus both this parameter slice and its example with four real roots of $H^*$ and one of $F^*$ appear in earlier work.
+
+We ask whether two real-rooted polynomials in that slice can lose interlacing, where the transition occurs, and how far apart their nearby roots lie. Write $0\le m\le q^4$ for the number of retained labels, $0\le b\le mq^{12}$ for the number of selected blocks, and $H,F$ for the resulting two polynomials. The \emph{full-block slice} means $b=mq^{12}$. Davis's original example is its endpoint $m=q^4$. Its ratio $m/q^{7/2}=\sqrt q$ tends to infinity; the first theorem studies a different range.
+
+\begin{theorem}\label{thm:main}
+On the full-block slice $b=mq^{12}$, suppose $q\to\infty$ through prime powers and $m/q^{7/2}\to c>0$.
+\begin{enumerate}
+\item If $c<1$, both polynomials eventually have only simple negative roots and strictly interlace.
+\item If $1<c<\sqrt5/2$, both eventually have only simple negative roots, and even weak interlacing fails.
+\item If $c>\sqrt5/2$, eventually $H$ has no real root and the only real root of $F$ is the simple root $-1$.
+\end{enumerate}
+For $q\ge676$, the second conclusion holds throughout the closed band $1.05\le m/q^{7/2}\le1.10$.
+\end{theorem}
+The two-parameter extension, Theorem~\ref{thm:missing}, allows omissions within the retained fibres and determines the order of all nine real roots on either side of its critical omission density. The open cases concern the limiting ratio. Section~\ref{sec:finer} describes what happens near its critical values. A plotted boundary for fixed $q$ is an integer transition and can differ substantially from its limit.
+
+\section{Davis's construction with selected blocks}\label{sec:construction}
+We reproduce Davis's intersection argument and flat count \cite{davis} with the two selection parameters explicit. The formulas below compute the same flag vector for any choices with the specified $q,m,b$. They require no isomorphism assumption about the resulting matroids.
+Let $K=\F_{q^4}$ and let $V=K^2$, of dimension eight over $\F_q$. Start with the direct sum $Q$ of the point matroid of $\mathrm{PG}(V)$ and a free matroid on $m$ labels $p_a$ indexed by a subset of $K$. For every selected coefficient tuple $(u,v,w,a)$ take the block consisting of $p_a$ and the projective points of the graph
+\[
+ W_{u,v,w,a}=\{(t,ut+vt^q+wt^{q^2}+at^{q^3}):t\in K\}.
+\]
+There are $q^{12}$ graphs per label. With the same label, the difference of two distinct maps has at most $q^2$ zeros, so the graph intersection has dimension at most two. For different labels this upper bound is three. With the auxiliary point included, distinct blocks intersect in rank at most three.
+
+Keep all $Q$-independent sets of size at most four, and those independent five-sets contained in no selected block. To check augmentation, only the extension of an independent four-set $I$ by an element from an allowed five-set $J$ requires discussion. Rank in $Q$ gives an element of $J$ outside $\mathrm{cl}_Q(I)$. The elements of $J$ outside $\mathrm{cl}_Q(I)$ cannot all give forbidden extensions: each such extension would lie in the unique selected block containing $I$. This block is a flat of $Q$, so it would contain the remaining elements of $J$ as well. Five independent geometric points form an allowed basis. This defines a simple rank-five matroid and covers arbitrary selections of $b$ blocks with $0\le b\le mq^{12}$. Its ground-set size is $(q^8-1)/(q-1)+m$. We specialize to $b=mq^{12}$ unless otherwise specified.
+
+For $S\subseteq R=\{1,2,3,4\}$ let $\alpha(S)$ be the number of chains of flats with those internal ranks. Write $P(d,t;S)$ for the corresponding product-lattice count for a $d$-space over $\F_q$ and $t$ free labels. Its empty value is one. Conditioning on the largest rank $s\in S$ gives
+\[
+ P(d,t;S)=\sum_{i=\max(0,s-t)}^{\min(d,s)}
+ \gauss di\binom{t}{s-i}P(i,s-i;S\setminus\{s\}).
+\]
+Flats of ranks at most three are preserved. An independent four-set in a selected block has that block as its new closure; a four-set outside every selected block retains its old closure. A selected block replaces one hyperplane of type $(4,0)$ and $\gauss43$ hyperplanes of type $(3,1)$. The common-intersection bound makes the replacements disjoint. Thus $\alpha(S)=P(8,m;S)$ for $4\notin S$. For $S=T\cup\{4\}$,
+\[
+ \alpha(S)=P(8,m;S)+b\big(P(4,1;T)-P(4,0;T)-\gauss43 P(3,1;T)\big).
+\]
+With $\beta(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|}\alpha(T)$, Theorem 4.9 of \cite{cfh} gives, for either polynomial of degree $d$,
+\[
+  \sum_{j=0}^2 g_j x^j(1+x)^{d-2j},\qquad
+  g_j=\sum_{\substack{S\subseteq I,\ |S|=j\\S\ \text{contains no consecutive ranks}}}
+  \beta(R\setminus S).
+\]
+Here $\gauss di$ is the Gaussian binomial coefficient (the number of $i$-subspaces of a $d$-space over $\F_q$). In the polynomial formula, $(d,I)=(4,\{1,2,3\})$ for $H$ and $(5,R)$ for $F$. These finite recursions specify every coefficient used below.
+
+\section{An interlacing test and its scaling}
+Put $z=x/(1+x)^2$. Write $H=(1+x)^4 h(z)$ and $F=(1+x)^5 f(z)$, with
+\[
+h=A+Bz+Cz^2,\qquad f=A+(B+U)z+(C+V)z^2 .
+\]
+Both constant gamma coefficients equal $\beta(R)$. Put
+\[
+ D_H=B^2-4AC,\quad D_F=(B+U)^2-4A(C+V),\quad J=AV^2-BUV+CU^2 .
+\]
+\begin{lemma}\label{lem:sign}
+Suppose $A,B,C,U,V>0$. Strict interlacing holds exactly when $J<0$. If $J>0$ and $D_H,D_F>0$, all nine roots are simple within each polynomial and real, and weak interlacing fails.
+\end{lemma}
+\begin{proof}
+At $z_0=-U/V$ the two quadratics agree, with common value $J/V^2$. If this is negative, each quadratic has two distinct negative roots. Denote those roots in increasing order by $h_i,f_i$, respectively. Since $f(h_i)=h_i(U+Vh_i)$, the separation $h_1<z_0<h_2$ gives $h_1<f_1<h_2<f_2$. Conversely the latter ordering implies $f(h_1)>0>f(h_2)$ and hence $h_1<z_0<h_2$. Weak ordering similarly requires $h_1\le z_0\le h_2$. The map $x\mapsto z$ is decreasing from $0$ to $-\infty$ on $(-\infty,-1)$ and increasing from $-\infty$ to $0$ on $(-1,0)$. Each negative gamma root lifts to one root on each branch; $F$ has an additional root at $-1$. These observations give exactly the stated orders in $x$. At $J=0$, $z_0$ is a common negative root. The other roots of $h$ and $f$ are respectively $u=A/(Cz_0)$ and $v=A/((C+V)z_0)$, with $u<v<0$. Ordering the two pairs $\{u,z_0\}$ and $\{v,z_0\}$, including multiplicities, gives weak interlacing after the same lift.
+\end{proof}
+
+\begin{proposition}[Single-block response]\label{prop:block}
+At fixed $q$ and $m$, adding one admissible block changes $H$ by $L_q(x)$ and $F$ by $(1+x)L_q(x)$, where $L_q=-a(1+x^4)-d(x+x^3)-ex^2$ and
+\[
+\begin{aligned}
+ a &= q^6,\qquad d=q^2(7q^4+5q^3+7q^2+5q+2),\\
+ e &= 2q(6q^5+6q^4+9q^3+7q^2+4q+1).
+\end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+In the incidence recursions of Caiolo, Ferroni and Hoster \cite[Props.~4.6--4.7]{cfh}, a corank-one flat contributes its lower augmented polynomial to $H$ and $1+x$ times that polynomial to $F$. Lower-rank terms are unchanged. Section~\ref{sec:construction} identifies the new hyperplane and the old hyperplanes it replaces. Evaluating their three lower polynomials gives the displayed coefficients. Appendix~\ref{app:verification} specifies the recursion.
+\end{proof}
+In particular $A,B,C$ are affine in $b$, and $U,V$ are constant in $b$. The order indicator $J$ is affine as well. For fixed $q,m$ the sign of $J$ can change at most once as the number of selected blocks varies. The underlying per-block flag correction is already present in Davis \cite{davis}. Fable also suggested examining its effect on both polynomials in the comparison supplied for this project.
+
+\paragraph{Proof of Theorem~\ref{thm:main}.}
+Set $r=\sqrt q$, $s=m/r^7$, and $b=mq^{12}$. The flag recursions give rational polynomials in $r,s$. Their highest two coefficients in descending powers of $r$ are as follows.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Quantity & degree $d$ in $r$ & $[r^d]$ & $[r^{d-1}]$\\\midrule
+$A$ &44&1&0\\ $B$&42&3&$2s$\\ $C$&40&$1+s^2$&0\\
+$U$&36&1&0\\ $V$&34&2&$2s$\\
+$D_H,\;D_F$&84&$5-4s^2$&$12s$\\
+$J$&112&$s^2-1$&$-2s$\\ $D_F-D_H$&78&$-2$&$-4s$\\\bottomrule
+\end{tabular}\end{center}
+The table is an exact coefficient extraction. Starting with $P(d,t;\varnothing)=1$, visit the 16 subsets of $R$ in order of size and apply the flag recursion and subset inversion. Two implementations use respectively flags and the incidence recursions. They share the geometric flat description and agree coefficient by coefficient on the resulting pair. Polynomial dependence gives uniformity for $s$ in a compact neighborhood of any fixed $c$. The limiting signs of $D_H,D_F,J$ and Lemma~\ref{lem:sign} give the three open regimes.
+
+For the closed band substitute $r=26+u$ and $s=(21/20+(11/10)v)/(1+v)$. For each of the eight quantities $P$ through the $J$ row of the table, expand $(1+v)^{\deg_s P}P(26+u,s)$. In the order shown, the expanded polynomials have 225, 215, 205, 148, 140, 765, 765 and 1243 nonzero coefficients, all positive. The constant and the coefficient of $v^{\deg_s P}$ at $u=0$ are positive as well. This covers $u,v\ge0$ and the endpoint $s=11/10$. The certificate recomputes the coefficients from the flag counts. Throughout this range $1.10q^{7/2}<q^4$ and $0.05q^{7/2}>1$, so at least one feasible integer lies in the band. At $q=729$ the integer range is $10\,983\,370\,864$ to $11\,506\,388\,523$ inclusive. Its $523\,017\,660$ different ground-set sizes yield pairwise nonisomorphic examples. \hfill$\square$
+
+\begin{theorem}\label{thm:field}
+For a prime power $q$, there exist integers $0\le m\le q^4$ and $0\le b\le mq^{12}$ in the selected-block projective family for which both polynomials have only simple negative roots and fail weak interlacing if and only if $q\ge17$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:main} handles $q\ge676$. The finite verifier in Appendix~\ref{app:verification} produces a checked full-block witness for each of the 134 prime powers in $17\le q<676$. For the ten prime powers below 17 there are $122\,784$ integer pairs $(q,m)$ with $0\le m\le q^4$. Evaluating $b=0$ and $b=mq^{12}$ gives $A,B,C,U,V>0$ and $J<0$ for every row. Affinity in $b$ extends this to every block count. The integral signs and the list of prime powers are checked in the companion program. This is a family-specific cutoff.
+\end{proof}
+
+\section{Root locations and the upper transition layer}\label{sec:finer}
+Set $x=-1+y/\sqrt q$. The normalized quartics $H(x)/q^{20}$ and $[F(x)/(1+x)]/q^{20}$ converge coefficientwise to
+\[
+                    P_c(y)=y^4-3y^2+1+c^2 .
+\]
+Here $F/(1+x)$ is a polynomial quotient. Continuity of roots gives, for every simple limiting root, $x=-1+(y_0+o(1))/\sqrt q$, where
+\[
+ y_0=\pm\sqrt{(3\pm\sqrt{5-4c^2})/2}.
+\]
+The unnormalized difference of the two quartics is $Ux(1+x)^2+Vx^2$. After normalization and multiplication by $q^3$ this converges to $2-y^2$. Subtract the equations for the two matched roots and apply the mean value theorem to the normalized quartic, whose derivative converges locally uniformly to $P'_c$. At a shared simple real limit $y_0$ this gives
+\[
+ q^{7/2}(x_F-x_H)\longrightarrow (y_0^2-2)/(4y_0^3-6y_0).
+\]
+Thus $P_c(\sqrt2)=0$ singles out $c=1$, where the leading separation vanishes before the quartic acquires repeated roots.
+
+Put $w=1/r$. The normalized criteria are polynomials in $(s,w)$ with simple zeros in $s$ at $w=0$, at $s=1$ for $J$ and at $c_0=\sqrt5/2$ for the discriminants. The implicit function theorem gives local branches $s_J=1+w+O(w^2)$ and $s_H,s_F=c_0+3w/2+O(w^2)$. At $s_F$, normalized $D_H$ is $2w^6+O(w^7)$ and its $s$-derivative tends to $-8c_0$. The real-valued thresholds in $m$ therefore satisfy $m_H-m_F\sim\sqrt q/(2\sqrt5)$. Between them $H$ has four real roots and $F$ only the root $-1$. This local result makes no all-$q$ assertion about a four-stage deletion chain.
+
+\input{two-parameter}
+\section{A four-vertex interpretation}
+A path on four vertices with successive weights $a,b,d$ has the signed matching polynomial
+\[
+ \mu(y)=y^4-(a+b+d)y^2+ad .
+\]
+The terms enumerate the empty matching, the single edges and the two outer edges. For $c\ge0$, representing $P_c$ with the first edge pinned at $a=2$ forces $b=(1-c^2)/2$ and $d=(1+c^2)/2$. Nonnegative weights exist exactly for $c\le1$. The pin $2$ is distinguished by the root-separation formula above.
+
+Without the pin, nonnegative weights force $1+c^2=ad\le(a+d)^2/4\le9/4$. Conversely take $a=d=\sqrt{1+c^2}$ and $b=3-2a$. Nonnegative weights therefore exist exactly for $c\le\sqrt5/2$. At the upper threshold two equal isolated edges yield $P_c(y)=(y^2-3/2)^2$. These path identities concern the limiting polynomial. The real-zero theory of matching polynomials is classical \cite{hl}.
+
+\section{Finite comparisons and scope}\label{sec:comparison}
+On the $q=17$ full-block slice, anon5376 \cite{replication} had reported the first negative discriminants for $F$ at $m=61\,775$ and for $H$ at $61\,777$. Thus the profile $(4,1)$ was already implicit at $m=61\,775$ and $61\,776$. The first loss of real-root interlacing is earlier: $m=59\,644$. The two polynomials split simply but do not interlace through $m=61\,774$. Our archived verification compares the initial matroid of the earlier deletion chain, which interlaces strictly, with the different parameter pair $m=72\,616$, $b=42\,184\,423\,653\,117\,790\,794$, where the order is $FFHHFHHFF$. Those facts establish failure conditional on real-rootedness of both polynomials.
+
+At $q=17$, the following selections distinguish three behaviors. The full-block slice has $b=mq^{12}$. The letters in the last column name the polynomial of each successive root on the real line. A dash marks a pair with nonreal roots.
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}\toprule
+Selection & $m$ & Real roots $(H,F)$ & Increasing order\\\midrule
+All labels and blocks (Davis) & $83\,521$ & $(0,1)$ & ---\\
+Full-block slice \cite{replication} & $61\,775$ & $(4,1)$ & ---\\
+Full-block slice & $60\,000$ & $(4,5)$ & $HFFHFHFFH$\\
+Selected blocks, comparison above & $72\,616$ & $(4,5)$ & $FFHHFHHFF$\\
+Initial deletion-chain matroid & $72\,617$ & $(4,5)$ & $FHFHFHFHF$\\\bottomrule
+\end{tabular}
+\end{center}
+The order $HFFHFHFFH$ fails at the leftmost root, whereas $FFHHFHHFF$ begins with two augmented roots. At fixed $q=17,m=72\,616$, the last strict-interlacing block count is $42\,184\,423\,652\,309\,732\,796$. The next integer gives $J>0$. The companion programs supply coefficients and rational isolating intervals. The initial deletion-chain matroid in the table has $b=42\,184\,423\,653\,169\,000\,000$.
+
+
+
+\paragraph{Scope and related results.}
+The field-size cutoff concerns the selected-block projective family. It imposes no lower bound on fields of representation for arbitrary matroids. The construction only uses the field as an input; the proof does not require representability of the coalesced matroid. Its intact projective lines contain three-point circuits, which put it outside the rank-five paving class. For paving matroids of every positive rank, a public research manuscript by Davis gives a proof of both dual real-rootedness assertions and weak interlacing, using nonnegative weights in an interlacing argument \cite{paving}. Brändén and Vecchi's Corollary~7.2 proves real-rootedness for the ordinary Chow polynomial of a paving matroid \cite{bv}. The two universal rank-four questions about $F^*$ and interlacing were left open by Adler \cite{adler}.
+
+\paragraph{Connection to the low-rank criterion.}
+In a research communication from Johannes Lieb via Fable, the rank-five test was expressed as $\gamma_H(z_*)\le 0$ and a rank-four analogue as a single flag-number inequality. Appendix~\ref{app:fable-criterion} derives the two criteria directly, including common roots. Fable also supplied an alternative paving proof for ranks four and five and its coefficient-positivity certificates. An independent reconstruction from Boolean flags reproduced both factorizations exactly. The certificates give strict interlacing for mixed hyperplane sizes; details and attributions are in Appendix~\ref{app:fable-criterion}.
+
+\paragraph{Reproducibility and contributions.}
+The archive contains exact checks, rational isolating intervals, figure data and source code. The finite matroid witness and deletion-chain statements have local Lean kernel replay logs. An independent external Lean build is still outstanding. The asymptotic theorems and the all-field cutoff use the recurrences and finite certificates below. Their verification is distinct from Davis's Lean proof for the original family \cite{davislean}.
+
+The research comparisons communicated by Johannes Lieb via Fable identified the neighboring selected-block input and suggested the single-block interpretation. ChatGPT (GPT-6 Astra Pro) assisted in exploration, derivations, drafting and computational verification. Fable's two review reports and Python sources document an independent calculation of the full-block coefficients and finite-field tests, the two-parameter thresholds and discriminant gap, the finite root orders, and the equality cases in Appendix~\ref{app:fable-criterion}. The reports were relayed by Johannes Lieb and the submitted checks were rerun locally. They constitute computational review of this unrefereed preprint. Fable reported that Mathlib cache access prevented an independent Lean build.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.87\linewidth,height=.66\textheight,keepaspectratio]{phase-diagram.pdf}
+\caption{The full-block slice of Davis's construction. The finite transition counts in the upper panel come from exact sign tests at the plotted field sizes. The lower panel shows limiting rescaled root locations. The interval between the two discriminant transitions can be narrower than one pixel. The $q=17$ discriminant thresholds were reported by \texttt{anon5376} \cite{replication}.}\label{fig:phase}
+\end{figure}
+\clearpage
+\appendix
+\input{verification-appendix}
+\input{fable-criterion}
+
+\begin{thebibliography}{10}\small
+\bibitem{cfh} Giovanni Caiolo, Luis Ferroni and Elena Hoster, \emph{Dual Chow polynomials of matroids and posets}. Preprint, 27 May 2026. Propositions 4.6--4.7, Theorem 4.9, and Section 7.2. \href{https://arxiv.org/abs/2605.28474v1}{arXiv:2605.28474v1}.
+\bibitem{bcel} Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, \emph{Chow polynomials and chain polynomials of matroids are not log-concave}. Preprint, 12 October 2026. Proposition 3.11 and Section 4.2. \href{https://arxiv.org/abs/2610.17135v1}{arXiv:2610.17135v1}.
+\bibitem{davis} Cinna Davis (\texttt{1337isnot1337}), \emph{Counterexample to the Caiolo--Ferroni--Hoster conjecture}. Written argument and exact verifier, November 2026. \href{https://itsdavis.com/solved-conjectures/results/caiolo-ferroni-hoster/}{Canonical result page}, \href{https://github.com/1337isnot1337/solved-conjectures/blob/0879f31bffcd94bb9c814cf79df558d5271b95e4/results/caiolo-ferroni-hoster/PROOF.md}{archived proof}, \href{https://github.com/1337isnot1337/solved-conjectures/issues/111}{issue 111}, \href{https://github.com/1337isnot1337/solved-conjectures/pull/326}{publication PR 326}.
+\bibitem{davislean} Cinna Davis (\texttt{1337isnot1337}), \emph{Verify the full Caiolo--Ferroni--Hoster family in Lean}. Formalization and verification record, 24 November 2026. \href{https://github.com/1337isnot1337/solved-conjectures/pull/569}{PR 569}.
+\bibitem{adler} Keith Adler, \emph{Prove the exact rank threshold for the dual Chow conjecture}. Supplement and Lean sources, integrated 25 November 2026. \href{https://github.com/1337isnot1337/solved-conjectures/pull/597}{Contribution (PR 597)}, \href{https://github.com/1337isnot1337/solved-conjectures/pull/604}{integration (PR 604)}.
+\bibitem{replication} \texttt{anon5376}, \emph{Math Replication Lab}, Section 002, Fewer auxiliary families at $q=17$. 25 November 2026. \href{https://github.com/anon5376/math-replication-lab/blob/5f77dff536aeeb2032a7e972712e29fcd80f38cb/README.md}{Archived report}, \href{https://github.com/anon5376/math-replication-lab/blob/5f77dff536aeeb2032a7e972712e29fcd80f38cb/cfh.test.mjs}{executable sign checks}.
+\bibitem{paving} Cinna Davis, \emph{Dual Chow real-rootedness and interlacing for all paving matroids}. Research-branch manuscript, 24 November 2026. \href{https://github.com/1337isnot1337/solved-conjectures/blob/f2d9e6cc7de0c3e6a88366c6a769b6313ba7fed3/research/caiolo-ferroni-hoster-paving/PAVING.md}{Proof at commit \texttt{f2d9e6c}}.
+\bibitem{bv} Petter Brändén and Lorenzo Vecchi, \emph{Chow polynomials of totally nonnegative matrices and posets}. Preprint, revised 10 November 2025. \href{https://arxiv.org/abs/2509.17852v3}{arXiv:2509.17852v3}.
+\bibitem{rank4issue} \texttt{snesan821}, \emph{Rank-four dual Chow interlacing with a two-element hyperplane complement}. Research supplement, 25 November 2026. \href{https://github.com/1337isnot1337/solved-conjectures/issues/675}{Issue 675}.
+\bibitem{hl} Ole J. Heilmann and Elliott H. Lieb, \emph{Theory of monomer-dimer systems}. Comm. Math. Phys. \textbf{25} (1972), 190--232. \href{https://doi.org/10.1007/BF01877590}{doi:10.1007/BF01877590}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,70 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling MixedCertificate (source sha256 e90988e44997262769d404f2bb2c1ac88351c804e60680d70527f6c1670f09b1)
+'MixedCertificate.feasible' does not depend on any axioms
+'MixedCertificate.allCoefficientsPositive' depends on axioms: [propext]
+'MixedCertificate.discriminants' depends on axioms: [propext]
+'MixedCertificate.signs' depends on axioms: [propext]
+Compiling MixedRootCriterion (source sha256 381d157c5ffa7da0f54bd3e46afa4768b6ce302194daf4345dabe2a8ea9db434)
+'MixedRootCriterion.deletionChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling DeletionBridge (source sha256 3c330e49d39b88d9e7c1791d2834d50080ff0c422c40b761331894eb9d325154)
+'CFHDeletion.delete_selected_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling SelectionWitness (source sha256 e3b20334f1c5f7b550fa1b2ef39f09b704afc76a28f58295a9e9e55cc255cf67)
+'MixedSelection.finite_field_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling MixedGeometry (source sha256 7403bbf2f6b8557d405d73d6205a71f20be80b29bb9996af3dfef4b756cc0452)
+'MixedGeometry.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedGeometry.rank_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling MixedStages (source sha256 6d3f50f84e38e421996bb88ba25fa47ad18235a6be8a06add27ddce1e28d5191)
+'MixedStages.stage_rank_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling GroundGeometry (source sha256 71d9c9ad988a9bb6bba61e865d91cfd4b28b5cc2a74fbc338c1960690220d940)
+'GroundGeometry.embedded_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LabelTransport (source sha256 df124c6f3d6471ca6bef90ac293ad0ebe95173f74d14e49f07c8af2b114cb8a0)
+'CFHTransport.restricted_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHTransport.polynomials_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling AmbientStages (source sha256 00351a472125365631ce5b01b7b68ceeda1e0cf683dbc44fba715e338076a350)
+'MixedAmbient.stage_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling StageTransport (source sha256 6eea26ea41add0217835b4a72110d395f5543c7ad8da854ac1537afe9f1e8b5d)
+'MixedStageTransport.ambient_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedStageTransport.ambient_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling MixedFlagBridge (source sha256 dfc230af0755997c7cb5780537a85e6736f6ff8ddacf7c93811cfffcce526a1a)
+'MixedFlagBridge.flagsFromGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedFlagBridge.matroidSplitsAtRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling MixedRootCounts (source sha256 38a9c2670e060f4f453c86308e57b2bbea4e11da99d3383c224357e45834b392)
+'MixedRootCounts.rowCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RootLocations (source sha256 2311ab505bb4bd7b9c4dcda6c580f979020c07efc1a9d42f260ce8ae28215245)
+'RootLocations.located' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RootMultiplicity (source sha256 6b4cd878815ad9bc0c12fbd10248dc4149691440070db514e4891c7c68a6bcd6)
+'MixedMultiplicity.chain_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling DeletionChain (source sha256 eabaae2d43623815b4adb28c01d142820dd07920222bd53248e9053dce9f60fc)
+'DeletionChain.exists_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling ReviewMatroid (source sha256 262f3e52fc90bf0ac8e14f9a9cda4457e2f1a5d696d260d0967bb60787fb26be)
+'ReviewMatroid.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReviewMatroid.exists_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling ReviewInterlacing (source sha256 4fa83f78f2f3ad2b806c7196e14552dbc8b9d18b5da34936281e511282ab7c5a)
+'ReviewInterlacing.numeric_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling ReviewConclusion (source sha256 389a1d5be8374d0f7417f8bcb7d220537f2fd25f6a6c35560c50b96472e78427)
+'ReviewConclusion.exists_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling MidpointCollapse (source sha256 b888ff66af358bc4c2d1f55b2d7b4ed58fe08f81e5dc7462f51d501152a258fe)
+'MidpointCollapse.exists_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RankFourEqualLines (source sha256 36e33b2e8a7f6b7877f1fb76cffbc74e1204c009fe916dd7a14bf0f979cafb10)
+'RankFourEqualLines.positive_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MixedCertificate
+replaying MixedRootCriterion
+replaying DeletionBridge
+replaying SelectionWitness
+replaying MixedGeometry
+replaying MixedStages
+replaying GroundGeometry
+replaying LabelTransport
+replaying AmbientStages
+replaying StageTransport
+replaying MixedFlagBridge
+replaying MixedRootCounts
+replaying RootLocations
+replaying RootMultiplicity
+replaying DeletionChain
+replaying ReviewMatroid
+replaying ReviewInterlacing
+replaying ReviewConclusion
+replaying MidpointCollapse
+replaying RankFourEqualLines
+All 20 source compilations and all 20 kernel replays passed.

@@ -1,0 +1,42 @@
+\section{One flag inequality in each of ranks four and five}\label{app:fable-criterion}
+
+For a finite matroid let $H=H^*$ and $F=F^*$ be the dual Chow and dual right augmented Chow polynomials of its lattice of flats. Write $\beta_{123}$ for the flag $h$-number indexed by $\{1,2,3\}$, and similarly for other subscripts. Say that the \emph{joint property} holds when both polynomials are real-rooted and their roots, in increasing order with multiplicity, alternate weakly, beginning and ending with a root of $F$. This combines Conjecture~7.3 of \cite{cfh} with its accompanying augmented and interlacing assertions. The equivalent tests below were communicated for review by Johannes Lieb from a Fable calculation. The strict rank-four determinant test was already given by \texttt{snesan821} for a two-element hyperplane complement \cite{rank4issue}.
+
+\paragraph{Positivity for every matroid.}
+If the rank is $r$, then $\beta_S>0$ for every $S\subseteq\{1,\ldots,r-1\}$. To see this, use the geometric lattice of flats, which is preserved by simplification. Order its atoms with the atoms of one fixed basis first, and label a cover by the least atom below the upper flat and outside the lower one. This is the minimal EL-labeling, for which $\beta_S$ counts maximal chains with descent set exactly $S$. Every permutation of the basis gives such a chain of successive closures; independence makes the newly adjoined basis atom the only newly included basis atom, hence the edge label. Every descent set occurs in a permutation: divide the positions into runs by cutting after each index outside $S$, and reverse the entries of the identity permutation within each run. Thus at least one chain contributes to $\beta_S$. This is also the basis-first argument in Nyman and Swartz, Proposition~3.1 and the proof of Theorem~3.5.\footnote{K.~Nyman and E.~Swartz, \emph{Inequalities for the $h$-Vectors and Flag $h$-Vectors of Geometric Lattices}, Discrete Comput.\ Geom.\ \textbf{32} (2004), 533--548. \href{https://doi.org/10.1007/s00454-004-1137-z}{doi:10.1007/s00454-004-1137-z}.}
+
+\paragraph{Rank four.}
+By \cite[Thm.~4.9]{cfh}, with $z=x/(1+x)^2$, write
+\[
+ H=(1+x)^3(A+Bz),\qquad F=(1+x)^4\bigl(A+(B+E)z+Dz^2\bigr)
+\]
+where $A=\beta_{123}$, $B=\beta_{23}+\beta_{13}$, $E=\beta_{12}$ and $D=\beta_2$. The joint property holds precisely when
+\begin{equation}
+ \beta_{123}\beta_2\ \le\ (\beta_{23}+\beta_{13})\beta_{12}.
+ \label{eq:fable-rank4}
+\end{equation}
+All four coefficients are positive. Every negative gamma root lifts to one $x$-root on each side of $-1$, with the left branch reversing order and the right branch preserving it. The cubic has the additional simple root $-1$, and $F(-1)=D$. Interlacing is therefore equivalent to the root $t=-A/B$ of the linear gamma polynomial lying between the two roots of the upward-opening augmented quadratic $f$. This occurs exactly when $f(t)\le0$: its constant term is positive, its linear coefficient is positive, and any real roots are negative. Direct evaluation gives
+\[
+ f(t)=\frac{A}{B^2}(AD-BE).
+\]
+The strict inequality in \eqref{eq:fable-rank4} is equivalent to strict interlacing. At equality $f(z)=(z+A/B)(Dz+B)$, so the gamma roots are $-A/B$ and $-B/D$. They may be treated with multiplicity even if they coincide algebraically ($B=E$ at equality). The weak conclusion thus includes the double-root boundary. The equivalence leaves the problem of proving \eqref{eq:fable-rank4} for every rank-four matroid.
+
+\paragraph{Rank five.}
+Keep the notation $h=A+Bz+Cz^2$, $f=h+Uz+Vz^2$ of Lemma~\ref{lem:sign}. Directly listing stable sets in \cite[Thm.~4.9]{cfh} yields
+\[
+ \begin{aligned}
+ A&=\beta_{1234}, & B&=\beta_{234}+\beta_{134}+\beta_{124},
+ & C&=\beta_{24},\\
+ U&=\beta_{123}, & V&=\beta_{23}+\beta_{13}. &&
+ \end{aligned}
+\]
+Indeed, admitting rank four adds the singleton $\{4\}$ and the stable pairs $\{1,4\},\{2,4\}$. All five coefficients are strictly positive. The joint property holds precisely when
+\begin{equation}
+ h(z_*)\le0,\qquad z_*=-\frac{\beta_{123}}{\beta_{23}+\beta_{13}},
+ \qquad V^2 h(z_*)=AV^2-BUV+CU^2=J.
+ \label{eq:fable-rank5}
+\end{equation}
+For completeness, the required order of the negative gamma roots is $h_1\le f_1\le h_2\le f_2$. This follows by the same two-branch map, since now $F$ has the additional simple root $-1$ and $H(-1)=C$. If $h(z_*)<0$, the roots $h_1<h_2$ straddle $z_*$. Since $f(h_i)=Vh_i(h_i-z_*)$, its signs are positive at $h_1$ and negative at $h_2$, giving the strict order. Conversely, the weak order gives $f(h_1)\ge0\ge f(h_2)$, hence $h_1\le z_*\le h_2$ and $h(z_*)\le0$. At equality $h$ and $f$ share $z_*$. Their remaining roots are $A/(Cz_*)<A/((C+V)z_*)<0$; inserting the common root into both lists yields the required weak order, including either possible tie. Thus \eqref{eq:fable-rank5} subsumes both discriminant tests whenever the joint property is at issue. When $J>0$, those discriminants still distinguish failure of real-rootedness from failure of interlacing with all roots real.
+
+\paragraph{Scope and prior work.}
+Equations \eqref{eq:fable-rank4} and \eqref{eq:fable-rank5} apply to individual matroids, without a paving assumption. Davis's separate research manuscript \cite{paving} already establishes real-rootedness and interlacing for paving matroids of every positive rank. The alternative proof supplied by Fable covers ranks four and five, for arbitrary mixtures of hyperplane sizes. For a rank-$r$ paving matroid on $N$ elements, each $(r-1)$-subset spans a unique hyperplane, so $\sum_H\binom{|H|}{r-1}=\binom N{r-1}$. At the relevant test point, Fable's per-hyperplane comparison is strict for each size $r-1\le k\le N-1$. After the substitution $k=r-1+s$, $N=r+s+t$, the two reduced factors have respectively 9 and 33 positive coefficients, including their constant terms. We reproduced the factors directly from Boolean flag counts and CFH's stable-set formula. Weighting the strict comparisons by $\binom{k}{r-1}$ proves strict interlacing and simplicity of all roots in these ranks. The supplement's public scripts include the independent coefficient check. The original note is included in the separate review archive.
