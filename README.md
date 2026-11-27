@@ -4,7 +4,7 @@
 
 When do the zeros of the two dual Chow polynomials stop alternating while every zero is still real? This paper follows that change in Cinna Davis’s rank-five matroids as the numbers of auxiliary labels and graph blocks vary. Davis published the original counterexample in [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures). The [follow-up in issue #111](https://github.com/1337isnot1337/solved-conjectures/issues/111#issuecomment-7205332176) connects the two projects.
 
-[Research paper (PDF)](Lieb-Stefanowicz-Root-Order-Thresholds-v2.1.pdf) · [LaTeX source](manuscript/Lieb-Stefanowicz-Root-Order-Thresholds.tex) · [Rank-four note](notes/RANK-FOUR.md) · [Exact verification](scripts/check_exact.sh)
+[Research paper (PDF)](Lieb-Stefanowicz-Root-Order-Thresholds-v2.1.pdf) ( [Preprint v2.1 on Zenodo](https://doi.org/10.5281/zenodo.24573345) )· [LaTeX source](manuscript/Lieb-Stefanowicz-Root-Order-Thresholds.tex) · [Rank-four note](notes/RANK-FOUR.md) · [Exact verification](scripts/check_exact.sh)
 
 ![Full-block phase diagram. The top panel shows exact transitions for six finite fields. The lower panel shows four limiting root positions as the scaled label count increases.](figures/phase-diagram.png)
 
